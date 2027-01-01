@@ -1,5 +1,7 @@
 package io.github.jesp1999.aurumpvp.confighandler;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import io.github.jesp1999.aurumpvp.kit.Kit;
 import io.github.jesp1999.aurumpvp.map.MapInfo;
 import io.github.jesp1999.aurumpvp.utils.Utils;
@@ -35,6 +37,11 @@ import org.bukkit.potion.PotionEffectType;
  *
  */
 public class JSONHandler extends JSONConstants{
+	private static final Gson KIT_JSON = new GsonBuilder()
+			.setPrettyPrinting()
+			.disableHtmlEscaping()
+			.serializeNulls()
+			.create();
 	private static PluginManager pluginManager;
 
 	/**
@@ -292,7 +299,7 @@ public class JSONHandler extends JSONConstants{
 			kitsJSON.add(getKitJSON(entry.getValue()));
 		}
 		try(FileWriter fw = new FileWriter(kitConfigFile)) {
-			fw.write(kitsJSON.toJSONString());
+			fw.write(KIT_JSON.toJson(kitsJSON));
 		} catch(IOException e) {
 			e.printStackTrace();
 		}
